@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- HEADER -->
+    <div class="header">
+      <h1>
+        ROCK<br>
+        PAPER<br>
+        SCISSORS
+      </h1>
+
+      <div class="score-board">
+        <div class="score">
+          <span>COMPUTER SCORE</span>
+          <p id="computerScore">0</p>
+        </div>
+        <div class="score">
+          <span>YOUR SCORE</span>
+          <p id="userScore">0</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <div id="home" class="game">
+      <div class="lines">
+        <span class="line left"></span>
+        <span class="line right"></span>
+        <span class="line bottom"></span>
+      </div>
+
+      <div class="choice rock" onclick="play('rock')">
+        <img src="assets/fist.png" alt="Rock" />
+      </div>
+
+      <div class="choice paper" onclick="play('paper')">
+        <img src="assets/palm.png" alt="Paper" />
+      </div>
+
+      <div class="choice scissors" onclick="play('scissors')">
+        <img src="assets/finger.png" alt="Scissors" />
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result" class="result hidden">
+
+      <div class="picked">
+        <p>YOU PICKED</p>
+        <div class="ring-wrapper">
+          <div id="userPick" class="choice big rock">
+            <img src="assets/fist.png" alt="Rock" />
+          </div>
+        </div>
+      </div>
+
+      <div class="status">
+        <h2 id="statusText">YOU WIN</h2>
+        <p>AGAINST PC</p>
+        <button onclick="playAgain()">PLAY AGAIN</button>
+      </div>
+
+      <div class="picked">
+        <p>PC PICKED</p>
+        <div class="ring-wrapper">
+          <div id="pcPick" class="choice big paper">
+            <img src="assets/palm.png" alt="Paper" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FINAL -->
+    <div id="finalWin" class="final hidden">
+      <div class="trophy-container">
+        <img src="assets/cup.png" class="trophy-img" alt="Trophy" />
+        <img src="assets/Hurray.png" class="stars-img" alt="Stars" />
+      </div>
+      <h1>HURRAY!!</h1>
+      <p id="finalScore">YOU WON THE GAME</p>
+      <button onclick="resetAll()">PLAY AGAIN</button>
+    </div>
+
+    <!-- RULES -->
+    <button class="rules-btn" onclick="openRules()">RULES</button>
+    <button id="nextBtn" class="next-btn hidden" onclick="goToFinal()">NEXT</button>
+
+    <div id="rulesModal" class="rules hidden">
+      <h3>Game Rules</h3>
+      <ul>
+        <li>Rock beats scissors, scissors beat paper, and paper beats rock.</li>
+        <li>Agree ahead of time whether you'll count off "rock, paper, scissors, shoot" or just "rock, paper, scissors."</li>
+        <li>Use rock, paper, scissors to settle minor decisions or simply play to pass the time</li>
+        <li>If both players lay down the same hand, each player lays down another hand</li>
+      </ul>
+      <button class="close" onclick="closeRules()">✕</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
